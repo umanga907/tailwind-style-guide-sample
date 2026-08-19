@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+/* Code blocks in the guide itself. Not part of the component set. */
+@layer components {
+  .snippet {
+    @apply mt-3 rounded-lg bg-ink-900 text-ink-100 text-[13px] leading-relaxed p-4 pr-20 overflow-x-auto whitespace-pre;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+  .copy-btn {
+    @apply absolute top-5 right-2.5 rounded-md bg-white/10 text-ink-100 text-[12px] font-medium px-2.5 py-1.5;
+    @apply hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
+  }
+}
